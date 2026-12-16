@@ -1,4 +1,4 @@
-"""Forced Duffing oscillator analysis (equivalent to original MATLAB main.m + V1_tode.m)."""
+"""Forced Duffing oscillator global topology and marginal distribution analysis."""
 
 from pathlib import Path
 

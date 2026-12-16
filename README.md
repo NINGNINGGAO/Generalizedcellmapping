@@ -2,7 +2,7 @@
 
 High-performance Python library for **Global Characteristic Analysis of Nonlinear Dynamical Systems** (ODEs, SDEs, and discrete maps) using Generalized Cell Mapping (Hsu, 1981).
 
-本项目已从原始 MATLAB 代码库重构为现代 Python 科学计算包 `gcm`，并在命名规范、易用 API/CLI 与底层计算效率上完成了深度优化（原始 MATLAB 代码保留在 `CODE/` 目录作为参考）。
+本项目是基于现代 Python 科学计算栈构建的广义胞映射库 `gcm`，在命名规范、易用 API/CLI 与底层计算效率上均经过深度优化。
 
 ---
 
@@ -116,13 +116,13 @@ gcm benchmark --grid 200 --subdivisions 3 --workers 4
 
 ### Built-in Presets (`SYSTEM_REGISTRY`)
 
-- `duffing` — Forced Duffing oscillator (2D non-autonomous ODE, from `V1_tode.m`)
+- `duffing` — Forced Duffing oscillator (2D non-autonomous ODE)
 - `double_well` — Damped double-well Duffing oscillator (2D ODE)
-- `fractional` — Fractional-stiffness nonlinear oscillator (2D ODE, from `V1_GPU_tode.m`)
-- `fractional_sde` — Stochastic fractional nonlinear oscillator (2D SDE, from `V2_GPU_tode.m`)
+- `fractional` — Fractional-stiffness nonlinear oscillator (2D ODE)
+- `fractional_sde` — Stochastic fractional nonlinear oscillator (2D SDE)
 - `van_der_pol` — Van der Pol limit-cycle oscillator (2D ODE)
-- `lorenz` — 3D Lorenz chaotic system (from `V1_tode.m`)
-- `henon` — 2D discrete Hénon map (from `V1_tode.m`)
+- `lorenz` — 3D Lorenz chaotic system (3D ODE)
+- `henon` — 2D discrete Hénon map
 - `bistable_1d` — 1D bistable pitchfork system $\dot{x} = x - x^3$
 
 ---
@@ -156,8 +156,7 @@ Measured on Apple Silicon (Python 3.11, NumPy 2.4, SciPy 1.17) on the 2D `double
 │   ├── notifications.py        # Env-configured SMTP completion emails
 │   └── cli.py                  # `gcm` CLI tool
 ├── examples/                   # Runnable example scripts (ODE, SDE, discrete map)
-├── tests/                      # Pytest unit & integration test suite
-└── CODE/                       # Original legacy MATLAB implementation (preserved for reference)
+└── tests/                      # Pytest unit & integration test suite
 ```
 
 ---

@@ -94,7 +94,7 @@ def duffing_oscillator(
     cubic_stiffness: float = 0.05,
     mass: float = 2.56,
 ) -> DynamicalSystem:
-    """Forced Duffing oscillator (original ``V1_tode.m``)."""
+    """Forced Duffing oscillator."""
     inv_mass = 1.0 / mass
 
     def vector_field(time: float, state: Any) -> Any:
@@ -189,7 +189,7 @@ def fractional_oscillator(
     stochastic: bool = False,
     diffusion_scale: float = math.sqrt(2.0 * 0.006),
 ) -> DynamicalSystem:
-    """Nonlinear oscillator with quadratic damping and fractional stiffness (``V1_GPU_tode`` / ``V2_GPU_tode``)."""
+    """Nonlinear oscillator with quadratic damping and fractional stiffness."""
 
     def vector_field(time: float, state: Any) -> Any:
         position = state[:, 0]
@@ -300,7 +300,7 @@ def lorenz_system(
     rho: float = 14.0,
     beta: float = 8.0 / 3.0,
 ) -> DynamicalSystem:
-    """3D Lorenz system (original ``V1_tode.m``)."""
+    """3D Lorenz system."""
 
     def vector_field(time: float, state: Any) -> Any:
         x_val, y_val, z_val = state[:, 0], state[:, 1], state[:, 2]

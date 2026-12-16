@@ -1,4 +1,4 @@
-"""Stochastic nonlinear oscillator SDE analysis (equivalent to MATLAB V2_MAT / V2_GPU_tode)."""
+"""Stochastic fractional-stiffness nonlinear oscillator SDE analysis."""
 
 from pathlib import Path
 
