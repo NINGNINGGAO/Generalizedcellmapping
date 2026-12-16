@@ -25,22 +25,3 @@
 ## NOTICE
 
 - **Require more than 2017 version!**
-- When you come across a problem, try these steps first
-  - [Google Search](https://www.google.com/)
-  - [Matlab Comunity](https://www.mathworks.com/matlabcentral/?s_tid=gn_mlc)
-  - [Stack Overflow](https://stackoverflow.com/)
-- Before you ask
-  - Read [How To Ask Questions The Smart Way](http://www.catb.org/~esr/faqs/smart-questions.html)
-  - Chinese version[提问的智慧](https://github.com/tvvocold/How-To-Ask-Questions-The-Smart-Way)
-- When you ask
-  - Attach useful information, describe what you have tried
-  
-## Email
-
-- gao_ningning@foxmail.com
-
-## License
-
-- Code of this project is licensed under the [MIT license](LICENSE).
-
----------------------------------------------------------------------------------------------------------
