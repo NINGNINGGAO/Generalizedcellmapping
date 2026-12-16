@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Test & coverage caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local outputs & caches
+output/
+outputs/
+cache/
+*.npz
+*.png
+*.pdf
+*.svg
+*.jpg
+
+# OS & Editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
