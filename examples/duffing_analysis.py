@@ -1,42 +1,22 @@
-"""Forced Duffing oscillator example (equivalent to original MATLAB main.m + V1_tode.m)."""
+"""Forced Duffing oscillator analysis (equivalent to original MATLAB main.m + V1_tode.m)."""
 
-import math
 from pathlib import Path
 
-from gcm import (
-    GCMConfig,
-    analyze_qualitative,
-    build_gcm,
-    duffing_oscillator,
-    evolve_distribution,
-    plot_marginals_1d,
-    plot_qualitative,
-)
+from gcm import CellMapping
 
 
 def main() -> None:
     out_dir = Path("outputs/duffing")
-    period = 2.0 * math.pi / 1.04
 
-    config = GCMConfig(
-        large_cell_size=(60, 60),
-        small_cell_size=(3, 3),
-        state_space=[(-10.0, 10.0), (-10.0, 10.0)],
-        mode="ode",
-        t0=0.0,
-        step_size=0.05,
-        mapping_time=period,
-    )
+    model = CellMapping.from_preset("duffing", grid_shape=60, subdivisions=3, n_workers=4)
+    print(f"Built Duffing model in {model.build_seconds:.4f}s (nnz={model.transition_matrix.nnz:,})")
 
-    gcm_res = build_gcm(config, rhs=duffing_oscillator())
-    print(f"Built Duffing GCM in {gcm_res.build_time_seconds:.3f}s (nnz={gcm_res.transition_matrix.nnz})")
+    topology = model.analyze_topology()
+    print(topology.summary())
 
-    qual = analyze_qualitative(gcm_res.adjacency_matrix, sink_cell=gcm_res.sink_cell)
-    print(qual.summary())
-
-    quant = evolve_distribution(gcm_res.transition_matrix, steps=100)
-    plot_qualitative(qual, gcm_res.cell_space, save_path=out_dir / "qualitative.png")
-    plot_marginals_1d(quant.distribution, gcm_res.cell_space, save_path=out_dir / "marginals_1d.png")
+    evolution = model.evolve(steps=100)
+    model.plot_topology(topology, save_path=out_dir / "topology.png")
+    model.plot_marginals(evolution, save_path=out_dir / "marginals_1d.png")
     print(f"Saved plots to {out_dir}")
 
 

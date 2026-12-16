@@ -1,70 +1,53 @@
-"""Global qualitative & absorption analysis of the 2D double-well Duffing oscillator."""
+"""Global topology, absorption probabilities, and stationary density of the double-well oscillator."""
 
 from pathlib import Path
 
-from gcm import (
-    GCMConfig,
-    absorption_probabilities,
-    analyze_qualitative,
-    build_gcm,
-    double_well_duffing,
-    evolve_distribution,
-    plot_marginal_2d,
-    plot_marginals_1d,
-    plot_qualitative,
-)
+from gcm import CellMapping
 
 
 def main() -> None:
     out_dir = Path("outputs/double_well")
 
-    config = GCMConfig(
-        large_cell_size=(80, 80),
-        small_cell_size=(3, 3),
-        state_space=[(-2.0, 2.0), (-2.0, 2.0)],
-        mode="ode",
-        step_size=0.05,
-        mapping_time=1.0,
-    )
+    model = CellMapping.from_preset("double_well", grid_shape=80, subdivisions=3, n_workers=4)
+    print(f"Built double-well model in {model.build_seconds:.4f}s (nnz={model.transition_matrix.nnz:,})")
 
-    gcm_res = build_gcm(config, rhs=double_well_duffing(damping=0.25))
-    qual = analyze_qualitative(gcm_res.adjacency_matrix, sink_cell=gcm_res.sink_cell)
-    print(qual.summary())
+    topology = model.analyze_topology()
+    print(topology.summary())
 
-    # Exact absorption probabilities for boundary cells
-    abs_probs = absorption_probabilities(gcm_res.transition_matrix, qual)
-    if qual.boundary_cells.size > 0:
-        sample = qual.boundary_cells[:5]
-        print("\nSample boundary cell absorption probabilities (attractors..., sink):")
-        for cid in sample:
-            print(f"  cell {cid}: {abs_probs[cid].round(3)}")
+    absorption = model.absorption_probabilities(topology)
+    if topology.boundary_cells.size > 0:
+        print("\nSample boundary cell absorption probabilities (attractors..., escape):")
+        for cell_id in topology.boundary_cells[:5]:
+            print(f"  cell {cell_id}: {absorption[cell_id].round(3)}")
 
-    quant = evolve_distribution(gcm_res.transition_matrix, steps=80, tol=1e-9)
+    evolution = model.evolve(steps=80, tol=1e-9)
     print(
-        f"\nStationary evolution: steps={quant.steps_executed}, converged={quant.converged}, "
-        f"interior={quant.interior_probability:.4f}, sink={quant.sink_probability:.4f}"
+        f"\nEvolution: steps={evolution.steps_executed}, converged={evolution.converged}, "
+        f"interior={evolution.interior_probability:.4f}, escape={evolution.escape_probability:.4f}"
     )
 
-    plot_qualitative(
-        qual,
-        gcm_res.cell_space,
+    model.plot_topology(
+        topology,
         title="Double-Well Duffing Oscillator — Global Topology",
-        save_path=out_dir / "qualitative.png",
+        save_path=out_dir / "topology.png",
     )
-    plot_marginals_1d(
-        quant.distribution,
-        gcm_res.cell_space,
+    model.plot_absorption_2d(
+        absorption,
+        group_index=0,
+        save_path=out_dir / "absorption_attractor1.png",
+    )
+    model.plot_marginals(
+        evolution,
         normalize_interior=True,
-        as_pdf=True,
+        as_density=True,
         save_path=out_dir / "marginals_1d.png",
     )
-    plot_marginal_2d(
-        quant.distribution,
-        gcm_res.cell_space,
+    model.plot_density_2d(
+        evolution,
         normalize_interior=True,
-        save_path=out_dir / "marginal_2d.png",
+        save_path=out_dir / "density_2d.png",
     )
-    print(f"\nSaved plots to {out_dir}")
+    print(f"Saved plots to {out_dir}")
 
 
 if __name__ == "__main__":
